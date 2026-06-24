@@ -1,0 +1,42 @@
+@startuml
+skinparam Monochrome true
+
+actor User
+participant "Dashboard ECU" as Dash
+participant "vcan0 Bus" as Bus
+participant "Brake ECU" as Brake
+participant "Fault Injector" as Fault
+
+== Pre-Drive Safety Inspection ==
+Dash -> Bus : Broadcast HEALTH_REQUEST (0x7DF)
+activate Bus
+Bus -> Brake : Forward 0x7DF
+deactivate Bus
+activate Brake
+Brake -> Brake : Read Sensors & Check Thresholds
+Brake -> Bus : Transmit BRAKE_STATUS (0x100)
+deactivate Brake
+activate Bus
+Bus -> Dash : Forward 0x100
+deactivate Bus
+activate Dash
+Dash -> Dash : Validate CRC-16 & Evaluate
+Dash -> User : Print Diagnostic Verdict (DRIVE SAFE)
+deactivate Dash
+
+== Fault Injection Sequence ==
+User -> Fault : Start scenario "brake_pressure_loss"
+activate Fault
+Fault -> Bus : Overwrite & Spoof BRAKE_STATUS (0x100)
+activate Bus
+Bus -> Dash : Forward Spoofed 0x100
+deactivate Bus
+activate Dash
+Dash -> Dash : Parse low pressure (1.0 bar)
+Dash -> Dash : Set status to HEALTH_CRITICAL
+Dash -> Dash : Register DTC P0571
+Dash -> User : Print Diagnostic Verdict (DRIVING BLOCKED)
+deactivate Dash
+deactivate Fault
+
+@endum

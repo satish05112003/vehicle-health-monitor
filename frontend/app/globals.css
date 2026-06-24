@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #292823;
+  --foreground: #d7d7d7;
+  --accent: #00698C;
+  --graphite: #292823;
+  --dusty-grey: #d7d7d7;
+  --cerulean: #00698C;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-graphite: var(--graphite);
+  --color-dusty: var(--dusty-grey);
+  --color-cerulean: var(--cerulean);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom glow effects for elements */
+.glow-cerulean {
+  box-shadow: 0 0 15px rgba(0, 105, 140, 0.4);
+}
+
+.glow-cerulean-lg {
+  box-shadow: 0 0 25px rgba(0, 105, 140, 0.6);
+}
+
+.glow-red {
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+}
+
+.glow-amber {
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(41, 40, 35, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(215, 215, 215, 0.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(215, 215, 215, 0.1);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(215, 215, 215, 0.15);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Monospace fonts for cockpit displays */
+.font-digital {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+/* Animated road dividers and tire treads */
+@keyframes roadMove {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+
+.animate-road-move {
+  animation: roadMove var(--road-speed, 0.4s) linear infinite;
+}
+
+@keyframes wheelSpin {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.animate-wheel-spin {
+  animation: wheelSpin var(--wheel-speed, 0.2s) linear infinite;
+}

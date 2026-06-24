@@ -1,0 +1,9 @@
+{
+  "name": "svhm-root",
+  "version": "1.0.0",
+  "description": "Smart Vehicle Health Monitoring (SVHM) System",
+  "scripts": {
+    "demo": "node -e \"const { spawn } = require('child_process'); const cmd = process.platform === 'win32' ? 'run_demo.bat' : 'bash'; const args = process.platform === 'win32' ? [] : ['run_demo.sh']; const child = spawn(cmd, args, { stdio: 'inherit', shell: true }); child.on('exit', code => process.exit(code));\"",
+    "vehicle-demo": "node -e \"const { spawn } = require('child_process'); const cmd = process.platform === 'win32' ? 'run_demo.bat' : 'bash'; const args = process.platform === 'win32' ? [] : ['run_demo.sh']; const child = spawn(cmd, args, { stdio: 'inherit', shell: true }); child.on('exit', code => process.exit(code));\""
+  }
+}

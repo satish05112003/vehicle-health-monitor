@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  vcan-host:
+    build: .
+    privileged: true
+    network_mode: host
+    volumes:
+      - .:/workspace
+      - /run/netns:/run/netns
+    environment:
+      - CAN_INTERFACE=vcan0
+    command: >
+      bash -c "
+      modprobe vcan;
+      ip link add vcan0 type vcan 2>/dev/null || true;
+      ip link set up vcan0;
+      ip link set vcan0 mtu 72;
+      /workspace/scripts/run_all_ecus.sh
+      "
